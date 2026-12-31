@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Najid Salman | Operations &amp; AI Systems Interactive Demo</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --teal-dark: #115e59;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  .topbar {
+    background: var(--ink);
+    color: #fff;
+    border-bottom: 4px solid var(--teal);
+    padding: 20px 24px 16px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5eead4;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .hero h1 { font-size: 24px; line-height: 1.15; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: #cbd5e1; }
+  .hero-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn-link {
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #f8fafc;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .btn-link:hover { background: #334155; }
+  .btn-link.primary { background: var(--teal); border-color: #14b8a6; }
+  .btn-link.primary:hover { background: var(--teal-dark); }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #e2e8f0;
+  }
+  .pill.syn {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fde68a;
+  }
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 24px 0;
+    max-width: 1180px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+  main { padding: 20px 24px 36px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .intro-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scenario-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: #94a3b8; }
+  .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn.primary:hover:not(:disabled) { background: var(--teal-dark); }
+  .btn.danger { background: var(--red-soft); color: var(--red); border-color: #fca5a5; }
+  .btn.success { background: var(--green-soft); color: var(--green); border-color: #86efac; }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.active-chip { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+  select, input[type="text"], input[type="date"], textarea {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .toggle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .toggle-label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .badge.crit { background: var(--red-soft); color: var(--red); }
+  .badge.high { background: var(--amber-soft); color: var(--amber); }
+  .badge.ok { background: var(--green-soft); color: var(--green); }
+  .badge.info { background: #e0f2fe; color: #0369a1; }
+  .finding {
+    border: 1px solid var(--line-soft);
+    border-left: 4px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    background: var(--surface-2);
+  }
+  .finding.crit { border-left-color: var(--red); background: #fef2f2; }
+  .finding.high { border-left-color: var(--amber); background: #fffbeb; }
+  .finding.info { border-left-color: #0284c7; background: #f0f9ff; }
+  .finding.ok { border-left-color: var(--green); background: #f0fdf4; }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; font-weight: 700; font-size: 12.5px; }
+  .finding p { font-size: 12.5px; color: #334155; }
+  .status-banner {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .status-banner.locked { background: var(--red-soft); color: var(--red); border: 1px solid #fca5a5; }
+  .status-banner.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+  .status-banner.clear { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .kpi.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.15; }
+  .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; color: var(--subtle); font-weight: 700; }
+  .kpi.dark .kpi-lbl { color: #94a3b8; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line-soft); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--surface-2); font-weight: 700; }
+  .role-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .bar-row { margin-bottom: 10px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.25s ease; }
+  .bar-fill.warn { background: #d97706; }
+  .toast {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .toast.show { display: block; }
+  .toast.ok { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
+  .toast.err { background: var(--red-soft); color: var(--red); border: 1px solid #fca5a5; }
+  .sub-note { font-size: 11.5px; color: var(--subtle); margin-top: 6px; }
+  pre.report-preview {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin-top: 10px;
+    display: none;
+  }
+  pre.report-preview.show { display: block; }
+  footer {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px 32px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Operations Excellence &amp; AI-Assisted Systems Portfolio</div>
+        <h1>Syed Najid Salman</h1>
+        <div class="hero-sub">Interactive Proof-of-Work Demo: Pre-Submission QA Guardrails &amp; Multi-Region Ops Control Center</div>
+      </div>
+      <div class="hero-links">
+        <a class="btn-link" href="https://www.linkedin.com/in/syednajidsalman" target="_blank" rel="noopener">LinkedIn Profile</a>
+        <a class="btn-link primary" href="mailto:salmannajid97@gmail.com">salmannajid97@gmail.com</a>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span class="pill syn">100% Synthetic Sample Data (Zero Confidential Records)</span>
+      <span class="pill">Production Benchmark: 1,803 QA Errors Caught / 35 Days</span>
+      <span class="pill">Production Benchmark: 184 Ops App Versions Shipped</span>
+      <span class="pill">Q3 2026 Top Performer Luminary Award</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabBtn1" onclick="switchTab('qa')">1. Pre-Submission QA Guardrail (3-Layer Validator)</button>
+    <button class="tab-btn" id="tabBtn2" onclick="switchTab('ops')">2. Multi-Region Ops, Attendance &amp; Shrinkage Hub</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- TAB 1: PRE-SUBMISSION QA GUARDRAIL -->
+  <section class="panel active" id="panel-qa">
+    <div class="intro-box">
+      <strong>The real operational problem this solves:</strong> When a QA platform permanently locks audit forms after submission, one missed verification field or policy contradiction becomes unfixable rework. This interactive demo mirrors the 3-layer pre-submission check (Criteria, Rule-Based cross-checks, and AI Semantic review with Offline Fallback) plus privacy-safe local telemetry.
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Audit Submission Form (Sample Locked-On-Submit Workflow)</span>
+            <span class="badge info">59-Field Pattern</span>
+          </div>
+
+          <div class="scenario-row">
+            <button class="btn active-chip" id="scBtn1" onclick="loadScenario(1)">Scenario 1: Policy Contradiction</button>
+            <button class="btn" id="scBtn2" onclick="loadScenario(2)">Scenario 2: Missing Privacy Check</button>
+            <button class="btn" id="scBtn3" onclick="loadScenario(3)">Scenario 3: Clean Audit</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="qaChannel">Contact Channel</label>
+              <select id="qaChannel">
+                <option value="Chat">Chat</option>
+                <option value="Phone">Phone</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qaQueue">Queue / Vertical</label>
+              <select id="qaQueue">
+                <option value="Retail">Retail</option>
+                <option value="Payments">Payments</option>
+                <option value="Recipient Support">Recipient Support</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qaVerification">Customer Verification</label>
+              <select id="qaVerification">
+                <option value="Verified">Verified</option>
+                <option value="Skipped">Skipped</option>
+                <option value="Not Required">Not Required</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qaException">Policy Exception Logged?</label>
+              <select id="qaException">
+                <option value="No">No</option>
+                <option value="Yes - Approved">Yes - Approved</option>
+                <option value="Yes - Unapproved">Yes - Unapproved</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qaDecision">Resolution / Refund Decision</label>
+              <select id="qaDecision">
+                <option value="Standard Policy Refund">Standard Policy Refund</option>
+                <option value="Exception Refund Granted">Exception Refund Granted</option>
+                <option value="No Refund / Info Provided">No Refund / Info Provided</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qaOutcome">Audit Outcome</label>
+              <select id="qaOutcome">
+                <option value="Pass">Pass</option>
+                <option value="Fail - Coaching">Fail - Coaching</option>
+                <option value="Fail - Critical Compliance">Fail - Critical Compliance</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="qaNotes">Auditor Notes &amp; Justification</label>
+              <textarea id="qaNotes"></textarea>
+            </div>
+          </div>
+
+          <div class="toggle-bar">
+            <div>
+              <div class="toggle-label">Layer 3: AI Semantic Check Mode</div>
+              <div class="sub-note" style="margin-top:0;">Demonstrates graceful offline fallback when no AI key is active.</div>
+            </div>
+            <button class="btn success" id="aiToggleBtn" onclick="toggleAI()">AI Semantic: ONLINE</button>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" onclick="runValidator()">Run 3-Layer Pre-Submission Check</button>
+            <button class="btn" id="fixBtn" onclick="fixErrors()">Fix Flagged Errors &amp; Re-Verify</button>
+            <button class="btn dark" id="submitAuditBtn" onclick="submitAudit()" disabled>Submit Audit (Locked)</button>
+          </div>
+          <div class="toast" id="qaToast"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Pre-Submission Guardrail Results</span>
+            <span class="badge crit" id="layerSummaryBadge">Pending Check</span>
+          </div>
+          <div class="status-banner locked" id="qaBanner">Blocked from submission until critical checks pass.</div>
+          <div id="findingsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Privacy-Safe Local Telemetry Snapshot</span>
+            <span class="badge ok">0 External Uploads</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:11.5px;">
+            <span class="badge info">Anonymized IDs (QA01-QA06)</span>
+            <span class="badge high">255 Duplicate / Setup Runs Filtered</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Auditor</th><th>Checks</th><th>AI Runs</th><th>Errors Caught</th><th>Fixed (Floor)</th></tr>
+            </thead>
+            <tbody id="telemetryBody"></tbody>
+          </table>
+          <div class="sub-note">Illustrative synthetic rows mirroring the local-only aggregator pattern (real 35-day production summary: 32 active auditors, 1,585 contacts, 1,803 errors caught).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MULTI-REGION OPS HUB -->
+  <section class="panel" id="panel-ops">
+    <div class="intro-box">
+      <strong>The real operational problem this solves:</strong> Attendance and leave updates scattered across WhatsApp chats and manual spreadsheets cause numbers to drift between Team Managers and leadership. Switch roles below to inspect role-based views, policy-at-entry leave enforcement, 1-click approvals with live audit trails, and unified shrinkage math.
+    </div>
+
+    <div class="role-bar">
+      <div>
+        <strong>Active Role View:</strong>
+        <span class="sub-note" style="margin-left:6px;" id="roleDesc">Program Manager sees all hubs, approvals, analytics, and executive reporting.</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn" id="role-Employee" onclick="setRole('Employee')">Employee</button>
+        <button class="btn" id="role-POC" onclick="setRole('POC')">Shrinkage POC</button>
+        <button class="btn" id="role-TM" onclick="setRole('TM')">Team Manager</button>
+        <button class="btn active-chip" id="role-PM" onclick="setRole('PM')">Program Manager</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-val" id="kpiSched">32</div><div class="kpi-lbl">Scheduled HC</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiLogged">27.5</div><div class="kpi-lbl">Logged In HC</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiLate">2</div><div class="kpi-lbl">Delayed (&gt;15m)</div></div>
+      <div class="kpi"><div class="kpi-val" id="kpiPending">3</div><div class="kpi-lbl">Pending Approvals</div></div>
+      <div class="kpi dark"><div class="kpi-val" id="kpiShrink">14.1%</div><div class="kpi-lbl">Shrinkage %</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card" id="punchCard">
+          <div class="card-title">
+            <span>Daily Punch-In &amp; Delayed Login Check</span>
+            <span class="badge info">Shift + 15m Rule</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong>Sample Agent:</strong> <span id="punchUser">QA14 (Hyderabad Hub, Shift 12:00 - 21:00)</span>
+              <div class="sub-note" id="punchStatusText">Status: Not punched in yet today.</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn primary" onclick="doPunch('ontime')">Punch In (12:04 - On Time)</button>
+              <button class="btn" onclick="doPunch('late')">Punch In (12:22 - Delayed)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="leaveCard">
+          <div class="card-title">
+            <span>Apply Leave (Policy-at-Entry Validation)</span>
+            <span class="badge high">Weekends Blocked / Max 2d Casual</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="leaveType">Leave Type</label>
+              <select id="leaveType">
+                <option value="Casual">Casual Leave (Max 2 consecutive days)</option>
+                <option value="Annual">Annual Leave</option>
+                <option value="Sick">Sick Leave</option>
+                <option value="Half Day">Half Day (Coexists with Punch-In)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leaveStart">Start Date</label>
+              <input type="date" id="leaveStart" value="2027-01-05">
+            </div>
+            <div class="field">
+              <label for="leaveDays">Working Days Requested</label>
+              <select id="leaveDays">
+                <option value="1">1 day</option>
+                <option value="2">2 days</option>
+                <option value="3">3 days (Tests Casual rule)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="leaveReason">Remarks</label>
+              <input type="text" id="leaveReason" value="Family appointment">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="submitLeave()">Validate &amp; Submit Leave</button>
+          </div>
+          <div class="toast" id="leaveToast"></div>
+        </div>
+
+        <div class="card" id="approvalsCard">
+          <div class="card-title">
+            <span>Manager Approval Queue</span>
+            <span class="badge info" id="queueRoleBadge">All Hubs</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Staff</th><th>Hub</th><th>Type / Date</th><th>Tag</th><th>Action</th></tr>
+            </thead>
+            <tbody id="approvalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="analyticsCard">
+          <div class="card-title">
+            <span>Regional Shrinkage Breakdown</span>
+            <span class="badge ok">Unified Formula</span>
+          </div>
+          <div id="hubBars"></div>
+          <div class="sub-note">Formula: (Scheduled HC - Logged In HC) / Scheduled HC x 100. Half day counts as 0.5 present.</div>
+          <div class="actions" id="reportActions">
+            <button class="btn dark" onclick="previewReport()">Generate 1-Click Executive Report</button>
+            <button class="btn" onclick="downloadCsv()">Download CSV Snapshot</button>
+          </div>
+          <pre class="report-preview" id="reportPreview"></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Immutable Audit Trail</span>
+            <span class="badge info">Who / What / When</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Actor</th><th>Action</th></tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span><strong>Honest Note:</strong> Built via AI-assisted workflow design to demonstrate the operational architecture, policy rules, RBAC controls, and QA guardrails I design and deploy for scaling teams. All records shown are 100% synthetic.</span>
+  <span>Open to UAE/GCC, Global Remote &amp; Hyderabad | 30-Day Notice | <a href="mailto:salmannajid97@gmail.com" style="color:var(--teal); text-decoration:none; font-weight:700;">salmannajid97@gmail.com</a></span>
+</footer>
+
+<script>
+  var aiOnline = true;
+  var currentRole = "PM";
+  var currentChecks = [];
+  var punchCounted = false;
+  var punchLate = false;
+
+  var telemetrySeed = [
+    { id: "QA01", checks: 341, ai: 341, caught: 148, fixed: 70 },
+    { id: "QA02", checks: 266, ai: 266, caught: 202, fixed: 57 },
+    { id: "QA03", checks: 177, ai: 0,   caught: 184, fixed: 0  },
+    { id: "QA04", checks: 225, ai: 225, caught: 120, fixed: 35 },
+    { id: "QA05", checks: 153, ai: 153, caught: 112, fixed: 14 },
+    { id: "QA06", checks: 115, ai: 115, caught: 91,  fixed: 9  }
+  ];
+
+  var hubs = [
+    { name: "Dubai Hub", sched: 11, logged: 9.5, late: 1 },
+    { name: "London Hub", sched: 10, logged: 9.0, late: 0 },
+    { name: "Hyderabad Hub", sched: 11, logged: 9.0, late: 1 }
+  ];
+
+  var approvals = [
+    { id: 1, staff: "Agent A (Syn)", hub: "Dubai Hub", detail: "Casual | 2027-01-06 (1d)", tag: "Unplanned", status: "Pending" },
+    { id: 2, staff: "Agent B (Syn)", hub: "London Hub", detail: "Annual | 2027-01-12 (2d)", tag: "Planned", status: "Pending" },
+    { id: 3, staff: "Agent C (Syn)", hub: "Hyderabad Hub", detail: "Sick | 2027-01-04 (1d)", tag: "Unplanned", status: "Pending" }
+  ];
+
+  var auditLog = [
+    { time: "09:02", actor: "System", action: "Auto-reconciled 32 synthetic roster records across 3 hubs." },
+    { time: "09:14", actor: "POC (Dubai)", action: "Flagged 1 delayed login (>15m) and notified team view." }
+  ];
+
+  function switchTab(tab) {
+    document.getElementById("panel-qa").classList.toggle("active", tab === "qa");
+    document.getElementById("panel-ops").classList.toggle("active", tab === "ops");
+    document.getElementById("tabBtn1").classList.toggle("active", tab === "qa");
+    document.getElementById("tabBtn2").classList.toggle("active", tab === "ops");
+  }
+
+  function renderTelemetry() {
+    var html = "";
+    telemetrySeed.forEach(function(r) {
+      html += "<tr><td><strong>" + r.id + "</strong></td><td>" + r.checks + "</td><td>" + r.ai + "</td><td>" + r.caught + "</td><td>" + r.fixed + "</td></tr>";
+    });
+    document.getElementById("telemetryBody").innerHTML = html;
+  }
+
+  function setScenarioActive(n) {
+    [1,2,3].forEach(function(i) {
+      document.getElementById("scBtn" + i).classList.toggle("active-chip", i === n);
+    });
+  }
+
+  function loadScenario(n) {
+    setScenarioActive(n);
+    hideToast("qaToast");
+    if (n === 1) {
+      document.getElementById("qaChannel").value = "Chat";
+      document.getElementById("qaQueue").value = "Retail";
+      document.getElementById("qaVerification").value = "Verified";
+      document.getElementById("qaException").value = "No";
+      document.getElementById("qaDecision").value = "Exception Refund Granted";
+      document.getElementById("qaOutcome").value = "Pass";
+      document.getElementById("qaNotes").value = "Customer asked for goodwill refund outside return window; agent issued refund without logging manager approval. Marked audit as Pass.";
+    } else if (n === 2) {
+      document.getElementById("qaChannel").value = "Phone";
+      document.getElementById("qaQueue").value = "Payments";
+      document.getElementById("qaVerification").value = "Skipped";
+      document.getElementById("qaException").value = "No";
+      document.getElementById("qaDecision").value = "Standard Policy Refund";
+      document.getElementById("qaOutcome").value = "Pass";
+      document.getElementById("qaNotes").value = "Refund processed ok.";
+    } else {
+      document.getElementById("qaChannel").value = "Chat";
+      document.getElementById("qaQueue").value = "Recipient Support";
+      document.getElementById("qaVerification").value = "Verified";
+      document.getElementById("qaException").value = "No";
+      document.getElementById("qaDecision").value = "No Refund / Info Provided";
+      document.getElementById("qaOutcome").value = "Pass";
+      document.getElementById("qaNotes").value = "Verified customer identity on step 1, confirmed delivery status per policy SOP-14, communicated clear next steps, and closed accurately.";
+    }
+    runValidator();
+  }
+
+  function toggleAI() {
+    aiOnline = !aiOnline;
+    var btn = document.getElementById("aiToggleBtn");
+    btn.textContent = aiOnline ? "AI Semantic: ONLINE" : "AI Semantic: OFFLINE FALLBACK";
+    btn.className = aiOnline ? "btn success" : "btn";
+    runValidator();
+  }
+
+  function runValidator() {
+    hideToast("qaToast");
+    var ver = document.getElementById("qaVerification").value;
+    var exc = document.getElementById("qaException").value;
+    var dec = document.getElementById("qaDecision").value;
+    var out = document.getElementById("qaOutcome").value;
+    var notes = document.getElementById("qaNotes").value.trim();
+
+    var findings = [];
+    // Layer 1: Criteria completeness
+    if (notes.length < 30) {
+      findings.push({ layer: "Layer 1: Criteria", sev: "high", title: "Insufficient Auditor Evidence", msg: "Notes are under 30 characters. Cite the SOP step and verification check before locking the form." });
+    }
+    if (ver === "Skipped" && document.getElementById("qaQueue").value === "Payments") {
+      findings.push({ layer: "Layer 1: Criteria", sev: "crit", title: "Mandatory Privacy Verification Skipped", msg: "Payments queue requires customer verification before disclosing account details or issuing refunds." });
+    }
+
+    // Layer 2: Rule-based cross-field contradictions
+    if (dec === "Exception Refund Granted" && exc === "No") {
+      findings.push({ layer: "Layer 2: Rule Engine", sev: "crit", title: "Exception Refund Missing Approval Tag", msg: "Resolution is 'Exception Refund Granted', but Policy Exception Logged is set to 'No'." });
+    }
+    if (dec === "Exception Refund Granted" && exc === "Yes - Unapproved" && out === "Pass") {
+      findings.push({ layer: "Layer 2: Rule Engine", sev: "crit", title: "Outcome Contradicts Unapproved Exception", msg: "Unapproved policy exceptions cannot be marked 'Pass'." });
+    }
+    if (ver === "Skipped" && out === "Pass" && document.getElementById("qaQueue").value !== "Recipient Support") {
+      findings.push({ layer: "Layer 2: Rule Engine", sev: "crit", title: "Pass Outcome With Skipped Verification", msg: "Skipped verification must be graded 'Fail - Critical Compliance'." });
+    }
+
+    // Layer 3: AI Semantic check with graceful offline fallback
+    if (aiOnline) {
+      var low = notes.toLowerCase();
+      if ((low.indexOf("without logging") !== -1 || low.indexOf("outside return window") !== -1) && out === "Pass") {
+        findings.push({ layer: "Layer 3: AI Semantic", sev: "crit", title: "Narrative Contradicts Audit Outcome", msg: "Your notes describe an unlogged policy exception outside the return window, which conflicts with marking this audit 'Pass'." });
+      }
+      if (low.indexOf("ok") !== -1 && notes.length < 30) {
+        findings.push({ layer: "Layer 3: AI Semantic", sev: "high", title: "Low-Context Justification", msg: "Short generic notes ('ok') fail calibration audits when challenged later." });
+      }
+    } else {
+      findings.push({ layer: "Layer 3: AI Semantic", sev: "info", title: "Offline Fallback Active", msg: "AI semantic layer is paused. Layers 1 and 2 (Criteria + Rule Engine) still protected all deterministic fields locally." });
+    }
+
+    currentChecks = findings;
+    renderFindings(findings);
+  }
+
+  function renderFindings(findings) {
+    var crits = findings.filter(function(f) { return f.sev === "crit"; }).length;
+    var highs = findings.filter(function(f) { return f.sev === "high"; }).length;
+    var banner = document.getElementById("qaBanner");
+    var badge = document.getElementById("layerSummaryBadge");
+    var submitBtn = document.getElementById("submitAuditBtn");
+    var html = "";
+
+    if (crits > 0) {
+      banner.className = "status-banner locked";
+      banner.textContent = "Submission Blocked: " + crits + " critical error(s) caught before permanent lock-in.";
+      badge.className = "badge crit";
+      badge.textContent = crits + " Critical / " + highs + " High";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submit Audit (Locked)";
+    } else if (highs > 0) {
+      banner.className = "status-banner warn";
+      banner.textContent = "Review Recommended: 0 critical, " + highs + " high-severity note(s) flagged.";
+      badge.className = "badge high";
+      badge.textContent = "0 Critical / " + highs + " High";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Audit (Override High)";
+    } else {
+      banner.className = "status-banner clear";
+      banner.textContent = "Clear to Submit: All active validation layers passed.";
+      badge.className = "badge ok";
+      badge.textContent = "Clear";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Audit";
+      html += "<div class='finding ok'><div class='finding-head'><span>All Active Layers Passed</span><span class='badge ok'>OK</span></div><p>No criteria gaps or cross-field policy contradictions detected.</p></div>";
+    }
+
+    findings.forEach(function(f) {
+      var lbl = f.sev === "crit" ? "Critical" : (f.sev === "high" ? "High" : "Fallback");
+      html += "<div class='finding " + f.sev + "'><div class='finding-head'><span>" + f.layer + " | " + f.title + "</span><span class='badge " + f.sev + "'>" + lbl + "</span></div><p>" + f.msg + "</p></div>";
+    });
+    document.getElementById("findingsList").innerHTML = html;
+  }
+
+  function fixErrors() {
+    document.getElementById("qaVerification").value = "Verified";
+    document.getElementById("qaException").value = "Yes - Unapproved";
+    document.getElementById("qaOutcome").value = "Fail - Critical Compliance";
+    document.getElementById("qaNotes").value = "Verified policy timeline and flagged missing approval on goodwill exception. Marked Fail - Critical Compliance with coaching note per SOP-22.";
+    telemetrySeed[0].fixed += 1;
+    renderTelemetry();
+    runValidator();
+    showToast("qaToast", "ok", "Flagged errors corrected and re-verified. Local fixed counter incremented (+1).");
+  }
+
+  function submitAudit() {
+    showToast("qaToast", "ok", "Synthetic audit passed pre-submission checks and simulated permanent lock.");
+  }
+
+  function setRole(role) {
+    currentRole = role;
+    ["Employee","POC","TM","PM"].forEach(function(r) {
+      document.getElementById("role-" + r).classList.toggle("active-chip", r === role);
+    });
+    var descMap = {
+      Employee: "Employee sees personal Punch-In and Leave entry only (cannot approve or export leadership reports).",
+      POC: "Shrinkage POC sees attendance monitoring, leave filing, analytics, and report tools across hubs.",
+      TM: "Team Manager sees own hub's approval queue (Dubai Hub) and regional metrics.",
+      PM: "Program Manager sees all hubs, approvals, analytics, and executive reporting."
+    };
+    document.getElementById("roleDesc").textContent = descMap[role];
+    document.getElementById("approvalsCard").style.display = (role === "TM" || role === "PM") ? "block" : "none";
+    document.getElementById("analyticsCard").style.display = (role === "Employee") ? "none" : "block";
+    document.getElementById("reportActions").style.display = (role === "Employee" || role === "TM") ? "none" : "flex";
+    document.getElementById("queueRoleBadge").textContent = role === "TM" ? "Dubai Hub Only" : "All Hubs";
+    renderApprovals();
+    renderOpsKPIs();
+  }
+
+  function nowTime() {
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    return hh + ":" + mm;
+  }
+
+  function addAudit(actor, action) {
+    auditLog.unshift({ time: nowTime(), actor: actor, action: action });
+    if (auditLog.length > 7) auditLog.pop();
+    renderAudit();
+  }
+
+  function doPunch(mode) {
+    if (punchCounted) {
+      document.getElementById("punchStatusText").textContent = "One-punch-per-day rule active: already recorded today.";
+      return;
+    }
+    punchCounted = true;
+    hubs[2].logged = Math.min(hubs[2].sched, hubs[2].logged + 1);
+    if (mode === "late") {
+      punchLate = true;
+      hubs[2].late += 1;
+      document.getElementById("punchStatusText").textContent = "Status: Punched In at 12:22 (Flagged: Delayed Login >15m).";
+      addAudit("QA14 (Hyderabad)", "Punched in at 12:22 - auto-flagged Delayed Login (>15m).");
+    } else {
+      document.getElementById("punchStatusText").textContent = "Status: Punched In at 12:04 (On Time).";
+      addAudit("QA14 (Hyderabad)", "Punched in at 12:04 - On Time.");
+    }
+    renderOpsKPIs();
+  }
+
+  function submitLeave() {
+    var type = document.getElementById("leaveType").value;
+    var dateStr = document.getElementById("leaveStart").value;
+    var days = parseInt(document.getElementById("leaveDays").value, 10);
+    if (!dateStr) {
+      showToast("leaveToast", "err", "Select a start date first.");
+      return;
+    }
+    var parts = dateStr.split("-");
+    var dt = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    var dow = dt.getDay();
+    if (dow === 0 || dow === 6) {
+      showToast("leaveToast", "err", "Policy Blocked: Weekends cannot be selected for leave requests.");
+      return;
+    }
+    if (type === "Casual" && days > 2) {
+      showToast("leaveToast", "err", "Policy Blocked: Casual Leave is capped at 2 consecutive working days.");
+      return;
+    }
+    var newId = approvals.length + 1;
+    var tag = days === 1 && dateStr <= "2027-01-06" ? "Unplanned" : "Planned";
+    approvals.unshift({
+      id: newId,
+      staff: "QA14 (You)",
+      hub: "Hyderabad Hub",
+      detail: type + " | " + dateStr + " (" + days + "d)",
+      tag: tag,
+      status: "Pending"
+    });
+    addAudit("QA14 (Employee)", "Submitted " + type + " leave (" + dateStr + ", " + days + "d) -> " + tag + ".");
+    showToast("leaveToast", "ok", "Passed policy-at-entry validation. Sent to Manager Approval Queue.");
+    renderApprovals();
+    renderOpsKPIs();
+  }
+
+  function actApproval(id, action) {
+    approvals.forEach(function(item) {
+      if (item.id === id) {
+        item.status = action;
+        if (action === "Approved") {
+          hubs.forEach(function(h) {
+            if (h.name === item.hub) h.logged = Math.max(0, h.logged - 0.5);
+          });
+        }
+        addAudit(currentRole === "TM" ? "Team Manager" : "Program Manager", action + " " + item.staff + " (" + item.detail + ").");
+      }
+    });
+    renderApprovals();
+    renderOpsKPIs();
+  }
+
+  function renderApprovals() {
+    var filtered = approvals.filter(function(a) {
+      return currentRole === "TM" ? a.hub === "Dubai Hub" : true;
+    });
+    var html = "";
+    filtered.forEach(function(a) {
+      var act = a.status === "Pending"
+        ? "<button class='btn success' style='padding:3px 7px;font-size:11px;' onclick='actApproval(" + a.id + ",\"Approved\")'>Approve</button> <button class='btn danger' style='padding:3px 7px;font-size:11px;' onclick='actApproval(" + a.id + ",\"Rejected\")'>Reject</button>"
+        : "<span class='badge " + (a.status === "Approved" ? "ok" : "crit") + "'>" + a.status + "</span>";
+      html += "<tr><td><strong>" + a.staff + "</strong></td><td>" + a.hub + "</td><td>" + a.detail + "</td><td><span class='badge " + (a.tag === "Planned" ? "info" : "high") + "'>" + a.tag + "</span></td><td>" + act + "</td></tr>";
+    });
+    document.getElementById("approvalsBody").innerHTML = html || "<tr><td colspan='5'>No items in view.</td></tr>";
+  }
+
+  function renderOpsKPIs() {
+    var sched = 0, logged = 0, late = 0;
+    hubs.forEach(function(h) { sched += h.sched; logged += h.logged; late += h.late; });
+    var pend = approvals.filter(function(a) { return a.status === "Pending"; }).length;
+    var shrink = sched > 0 ? (((sched - logged) / sched) * 100).toFixed(1) : "0.0";
+    document.getElementById("kpiSched").textContent = sched;
+    document.getElementById("kpiLogged").textContent = logged.toFixed(1);
+    document.getElementById("kpiLate").textContent = late;
+    document.getElementById("kpiPending").textContent = pend;
+    document.getElementById("kpiShrink").textContent = shrink + "%";
+
+    var bars = "";
+    hubs.forEach(function(h) {
+      var pct = ((h.sched - h.logged) / h.sched) * 100;
+      bars += "<div class='bar-row'><div class='bar-meta'><span>" + h.name + " (" + h.logged.toFixed(1) + " / " + h.sched + " HC)</span><span>" + pct.toFixed(1) + "% Shrinkage</span></div><div class='bar-track'><div class='bar-fill " + (pct > 15 ? "warn" : "") + "' style='width:" + Math.min(100, pct * 3).toFixed(0) + "%'></div></div></div>";
+    });
+    document.getElementById("hubBars").innerHTML = bars;
+  }
+
+  function renderAudit() {
+    var html = "";
+    auditLog.forEach(function(e) {
+      html += "<tr><td>" + e.time + "</td><td><strong>" + e.actor + "</strong></td><td>" + e.action + "</td></tr>";
+    });
+    document.getElementById("auditBody").innerHTML = html;
+  }
+
+  function previewReport() {
+    var sched = document.getElementById("kpiSched").textContent;
+    var logged = document.getElementById("kpiLogged").textContent;
+    var shrink = document.getElementById("kpiShrink").textContent;
+    var pend = document.getElementById("kpiPending").textContent;
+    var lines = [
+      "EXECUTIVE SHRINKAGE SNAPSHOT (SYNTHETIC DEMO)",
+      "=============================================",
+      "Scheduled HC : " + sched,
+      "Logged In HC : " + logged,
+      "Shrinkage %  : " + shrink,
+      "Pending LVs  : " + pend,
+      "",
+      "Hub Breakdown:"
+    ];
+    hubs.forEach(function(h) {
+      var sp = (((h.sched - h.logged) / h.sched) * 100).toFixed(1);
+      lines.push(" - " + h.name + ": " + h.logged.toFixed(1) + "/" + h.sched + " logged in (" + sp + "% shrinkage, " + h.late + " late)");
+    });
+    var el = document.getElementById("reportPreview");
+    el.textContent = lines.join("\n");
+    el.classList.add("show");
+    addAudit(currentRole, "Generated 1-click executive shrinkage report preview.");
+  }
+
+  function downloadCsv() {
+    var rows = ["Hub,Scheduled_HC,Logged_In_HC,Late_Logins,Shrinkage_Pct"];
+    hubs.forEach(function(h) {
+      var sp = (((h.sched - h.logged) / h.sched) * 100).toFixed(1);
+      rows.push([h.name, h.sched, h.logged.toFixed(1), h.late, sp + "%"].join(","));
+    });
+    var blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "synthetic_shrinkage_snapshot.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    addAudit(currentRole, "Exported CSV shrinkage snapshot.");
+  }
+
+  function showToast(id, type, msg) {
+    var el = document.getElementById(id);
+    el.className = "toast show " + type;
+    el.textContent = msg;
+  }
+
+  function hideToast(id) {
+    var el = document.getElementById(id);
+    el.className = "toast";
+  }
+
+  renderTelemetry();
+  loadScenario(1);
+  setRole("PM");
+  renderAudit();
+</script>
+</body>
+</html>
